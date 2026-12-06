@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Units 7 and 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, calm study guide for vocational software students
+   IDEA: a refined course workbook for the Java toolchain, soft pink and lavender
+   PICTURE: clickable Java execution pipeline, source to hardware
+   COLOUR and TYPE: rose pink header, blush zones, plum ink, one quiet botanical accent; DM Sans + Inter
+   LAYOUT: title strip, pipeline, unit tabs, searchable topic panels, self-check */
+:root{color-scheme:light dark;--bg:light-dark(#fffafc,#1d0f17);--ink:light-dark(#3a1428,#fbe7f0);--mut:light-dark(#7a4a62,#d7a9bf);--co:#d6336c;--zone:light-dark(#fbeefb,#26142c);--line:light-dark(#ebc8ef,#4a2652);--acc:light-dark(#862e9c,#e599f7);--pk:light-dark(#d6336c,#ff8fb8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Sans",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+code{font:14px "JetBrains Mono",ui-monospace,monospace;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="fl" viewBox="-50 -50 100 100"><g>
+<ellipse rx="15" ry="28" cy="-22" fill="currentColor"/><ellipse rx="15" ry="28" cy="-22" fill="currentColor" transform="rotate(72)"/><ellipse rx="15" ry="28" cy="-22" fill="currentColor" transform="rotate(144)"/><ellipse rx="15" ry="28" cy="-22" fill="currentColor" transform="rotate(216)"/><ellipse rx="15" ry="28" cy="-22" fill="currentColor" transform="rotate(288)"/>
+<ellipse rx="6" ry="16" cy="-18" fill="#fff" opacity=".35"/><ellipse rx="6" ry="16" cy="-18" fill="#fff" opacity=".35" transform="rotate(72)"/><ellipse rx="6" ry="16" cy="-18" fill="#fff" opacity=".35" transform="rotate(144)"/><ellipse rx="6" ry="16" cy="-18" fill="#fff" opacity=".35" transform="rotate(216)"/><ellipse rx="6" ry="16" cy="-18" fill="#fff" opacity=".35" transform="rotate(288)"/>
+<circle r="11" fill="#ffd166"/><circle r="5" cx="-3" cy="-3" fill="#fff3c4"/></g></symbol>
+<symbol id="lf" viewBox="0 0 40 20"><path d="M0 10 Q20 -6 40 10 Q20 26 0 10Z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.strip{background:linear-gradient(120deg,#ffe3ec 0%,#fbe4f3 50%,#ece5fb 100%);color:#3a1428;position:relative;overflow:hidden}
+.strip .wrap{position:relative;z-index:1}
+.deco{position:absolute;pointer-events:none}.deco use{color:inherit}
+.f1{width:220px;height:220px;right:-40px;top:-60px;color:#f8d0e2;opacity:.45}
+.f2{width:90px;height:90px;right:15%;top:60px;color:#d0bfff;opacity:.6}
+.f3{width:90px;height:90px;right:150px;bottom:-30px;color:#ddd0f7;opacity:.5}
+.f4{width:56px;height:56px;left:46%;top:-14px;color:#e5dbff;opacity:.8}
+.l1{width:60px;height:30px;right:12%;top:20px;color:#8fd19e;opacity:.8;transform:rotate(-30deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.f2,.f4,.l1{display:none}.f1{width:100px;height:100px;opacity:.45}}
+.strip h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+.strip p{margin:10px 0 0;max-width:62ch;color:#6b3a57}
+.strip .kick{margin:0 0 10px;font:600 13px Inter,sans-serif;color:#8a4f74}
+.strip h1{color:#5a1f45}
+.how4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none;counter-reset:h}
+.how4 li{counter-increment:h;background:rgba(255,255,255,.8);border:1px solid #efd9e8;border-radius:10px;border-radius:10px;padding:12px 14px;font-size:15px;color:#3a1428}
+.how4 li::before{content:counter(h);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f3d9fa;color:#d6336c;font-weight:700;margin-right:8px}
+@media(max-width:800px){.how4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){.how4{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band strip">
+<svg class="deco f1"><use href="#fl"/></svg><svg class="deco f3"><use href="#fl"/></svg>
+<div class="wrap">
+<p class="kick">Associate Diploma in Software Development · Self-study guide</p>
+<h1>Java programming: Units 7 and 8</h1>
+<p>Ten short parts covering Units 7 and 8. Work through them in order at your own pace.</p>
+<ol class="how4">
+<li><b>Read</b> the key idea and the notes.</li>
+<li><b>Do</b> the activity. You'll see straight away whether each answer is right.</li>
+<li><b>Stuck?</b> Press Hint, or Show answers to learn from them.</li>
+<li><b>Press Next</b> to move on. Your progress is saved on this device.</li>
+</ol>
+</div></header>
+
+<style>
+.pipe{background:var(--zone);border-bottom:1px solid var(--line)}
+.pipe h2{font-size:22px;margin-bottom:4px}.pipe .hint{color:var(--mut);margin:0 0 18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.steps button{width:100%;min-height:96px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:12px;text-align:start;position:relative;transition:border-color .2s,transform .2s}
+.steps button b{display:block;font-family:"DM Sans";font-size:18px}.steps button span{color:var(--mut);font-size:14px}
+.steps li:not(:last-child) button::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--acc);font-weight:700;z-index:1}
+.steps button[aria-pressed=true]{border-color:var(--acc);transform:translateY(-3px)}
+.detail{margin-top:16px;background:var(--bg);border-left:4px solid var(--acc);padding:16px 20px;border-radius:0 10px 10px 0;min-height:110px}
+.detail h3{font-size:19px;margin-bottom:6px}.detail p{margin:0;max-width:75ch}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.steps button{min-height:0}.steps li:not(:last-child) button::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
+</style>
+<section class="band pipe"><div class="wrap">
+<h2>How a Java program runs</h2>
+<p class="hint">Select a stage to see what happens there, then follow the link to the part that explains it.</p>
+<ol class="steps" id="steps">
+<li><button data-i="0" aria-pressed="true"><b>Source</b><span>HelloWorld.java</span></button></li>
+<li><button data-i="1" aria-pressed="false"><b>Compiler</b><span>javac</span></button></li>
+<li><button data-i="2" aria-pressed="false"><b>Bytecode</b><span>HelloWorld.class</span></button></li>
+<li><button data-i="3" aria-pressed="false"><b>JVM</b><span>one per OS</span></button></li>
+<li><button data-i="4" aria-pressed="false"><b>Hardware</b><span>Windows, macOS, Linux</span></button></li>
+</ol>
+<div class="detail" id="detail" aria-live="polite"><h3>Source code</h3><p>The programmer writes human-readable Java code in an editor or IDE and saves it as a <code>.java</code> file.</p></div>
+</div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(5vw,16px)}
+.tabs{display:flex;gap:6px}
+.tab{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.tab[aria-selected=true]{background:#d6336c;border-color:#d6336c;color:#fff}
+.search{flex:1 1 220px;min-height:44px;font:16px Inter,sans-serif;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.ghost{min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+@media(max-width:600px){.bar{position:static}}
+</style>
+<nav class="bar" aria-label="Parts"><div class="wrap">
+<label class="sr" for="pick">Go to part</label>
+<select id="pick" class="pick"></select>
+<div class="pbar" aria-hidden="true"><i id="pfill"></i></div>
+<span class="prog" id="prog"></span>
+</div></nav>
+
+<style>
+.unit h2{font-size:clamp(26px,3.5vw,36px)}.unit .sub{color:var(--mut);margin:6px 0 22px}
+.grp{font-size:20px;margin:28px 0 10px;color:var(--acc)}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--bg)}
+summary{list-style:none;cursor:pointer;padding:14px 18px;min-height:44px;font-family:"DM Sans";font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}details[open]{background:var(--zone)}
+.body{padding:0 18px 16px}.body ul{margin:0;padding-left:20px}.body li{margin:5px 0;max-width:80ch}.body li ul{margin-top:4px}
+.cmp{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:15px}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}.cmp th{font-family:"DM Sans"}
+.empty{display:none;color:var(--mut);padding:20px 0}
+.part{border-top:2px solid var(--line);padding-top:8px;margin-top:30px;scroll-margin-top:80px}
+.part:first-of-type{border-top:0;margin-top:0}
+.grp{display:flex;align-items:center;gap:10px}.ico{flex:none;font:600 12px Inter,sans-serif;letter-spacing:.02em;color:#7a3e6a;background:#f6e6f1;border:1px solid #ecd2e6;border-radius:6px;padding:3px 8px}
+.grp{color:var(--acc)}.act{border-color:#e2c4f0!important;box-shadow:none!important}.act h4{color:var(--pk)!important}
+.act::after{filter:hue-rotate(-40deg)}
+.how4 li::before{color:#9c36b5!important}
+details,.act,.steps button,.detail{border-radius:10px!important}
+.pipe{background:var(--zone)}
+.act{position:relative;overflow:hidden;box-shadow:0 6px 18px -10px rgba(214,51,108,.45)}
+.act::after{display:none;content:"";position:absolute;right:-22px;bottom:-22px;width:80px;height:80px;opacity:.18;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23d6336c'%3E%3Cellipse rx='15' ry='28' cy='-22'/%3E%3Cellipse rx='15' ry='28' cy='-22' transform='rotate(72)'/%3E%3Cellipse rx='15' ry='28' cy='-22' transform='rotate(144)'/%3E%3Cellipse rx='15' ry='28' cy='-22' transform='rotate(216)'/%3E%3Cellipse rx='15' ry='28' cy='-22' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='11' fill='%23ffd166'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.key{background:linear-gradient(120deg,#ffe8f0,#f1e8fd);border:1px solid #ecd2ea;border-radius:16px;color:#3a1428}.key b{color:#a61e4d}
+.nav2 button,.chip,.abtn,.pick,.row select,.tab,.ghost{border-radius:8px!important}
+.pbar i{background:linear-gradient(90deg,#fcc2d7,#d8b4f0)!important}
+.donebox{display:flex;align-items:center;gap:10px}.donebox svg{width:28px;height:28px;color:#f783ac;flex:none}
+.bridge{margin:0 0 14px;color:var(--mut);max-width:75ch;font-size:15px}.bridge b{color:var(--ink)}
+.act{border:2px solid var(--acc);border-radius:12px;padding:16px 18px;margin:14px 0 10px;background:var(--bg)}
+.act h4{font:600 17px "DM Sans",sans-serif;margin:0 0 4px;color:var(--acc)}.act .how{margin:0 0 12px;color:var(--mut);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.row span{flex:1 1 240px}
+.row select{min-height:44px;font:16px Inter,sans-serif;padding:0 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);flex:0 1 230px}
+.ok{border-color:#1a9a55!important}.no{border-color:#d33b3b!important}
+.mq{padding:8px 0;border-bottom:1px solid var(--line)}.mq p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.abtn{min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:start}
+.abtn{border-color:var(--acc);color:var(--acc);font-weight:600}
+.pool,.seq{display:flex;flex-direction:column;gap:6px;margin:6px 0;padding:0;list-style:none}
+.seq{counter-reset:n;min-height:44px;border:2px dashed var(--line);border-radius:10px;padding:8px}
+.seq li{counter-increment:n}.seq li .chip::before{content:counter(n) ". ";font-weight:700;color:var(--acc)}
+.lbl{font-size:14px;color:var(--mut);margin:10px 0 2px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.score{font-weight:600}
+.fb{font-size:14px;margin-top:6px}.fb.g{color:#1a9a55}.fb.r{color:#d33b3b}
+.conn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 6px;font-size:15px}.conn>b{font-family:"DM Sans"}
+.conn a{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border-radius:20px;background:var(--zone);color:var(--acc);text-decoration:none;border:1px solid var(--line)}
+.conn a small{color:var(--mut);margin-left:6px}
+.prog{color:var(--mut);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pick{min-height:44px;font:600 16px Inter,sans-serif;padding:0 12px;border-radius:8px;border:2px solid var(--acc);background:var(--bg);color:var(--ink);flex:1 1 260px;max-width:460px}
+.pbar{flex:1 1 140px;height:10px;border-radius:5px;background:var(--zone);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:#1a9a55;transition:width .4s}
+.key{background:#fdf2f7;border:0;border-left:4px solid #d9a3c8;color:#3a1428;border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 16px;font-size:17px;max-width:80ch}.key b{font-family:"DM Sans"}
+.nav2{display:flex;gap:10px;justify-content:space-between;margin:18px 0 4px}
+.nav2 button{min-height:48px;padding:0 20px;border-radius:10px;font-weight:600;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.nav2 .nx{background:#ead9f7;border-color:#cfa8e8;color:#5a1f45;margin-left:auto}
+.msg{font-size:14px;font-weight:600;min-width:6em}.msg.g{color:#1a9a55}.msg.r{color:#d33b3b}
+.hintbox{background:var(--zone);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:15px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.donebox{border:2px solid #1a9a55;border-radius:12px;padding:12px 16px;margin-top:10px;color:#1a9a55;font-weight:600}
+.go{display:inline-block;margin-top:8px;color:var(--acc);font-weight:600}
+mark{background:#ffe27a;color:#10131c;border-radius:2px}
+</style>
+<main class="band"><div class="wrap">
+
+<section class="unit" id="u7" role="tabpanel">
+<h2>Unit 7: Use programming methods and program in Java</h2>
+<p class="sub">From compiled bytecode to the programs it becomes: packages, applets and servlets. Each part ends with an activity and links to related parts.</p>
+
+<section class="part" id="p-jvm">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Bytecode and the JVM</h3>
+<p class="bridge" data-b="p-jvm"></p>
+<details open><summary>Bytecode</summary><div class="body"><ul>
+<li>The instruction set and "machine language" of the Java Virtual Machine.</li>
+<li>Each instruction is one or two bytes for the opcode, plus any bytes for parameters.</li>
+<li>It is the compiled form of a Java program, so it can be sent over a network and run on any JVM.</li>
+</ul></div></details>
+<details open><summary>Virtual machine</summary><div class="body"><ul>
+<li>A layer between a program and the hardware.</li>
+<li>It gives the program one simple interface that works on many kinds of computers and operating systems.</li>
+</ul></div></details>
+<details open><summary>Java Virtual Machine (JVM)</summary><div class="body"><ul>
+<li>The software engine that runs Java bytecode.</li>
+<li>Each operating system has its own JVM, which makes Java platform independent.</li>
+<li>It manages memory automatically and handles security and performance.</li>
+<li><b>Components:</b> Class Loader (loads class files), Bytecode Verifier (checks the code is safe), Execution Engine (runs bytecode), Garbage Collector (manages memory) and Security Manager (controls access).</li>
+<li><b>Flow:</b> <code>.java</code> source → <code>javac</code> → <code>.class</code> bytecode → JVM → hardware ("Write Once, Run Anywhere").</li>
+</ul></div></details>
+<div class="act" data-a="p-jvm"></div>
+<div class="conn" data-c="p-jvm"></div>
+</section>
+
+<section class="part" id="p-pkg">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Packages</h3>
+<p class="bridge" data-b="p-pkg"></p>
+<details open><summary>What is a package?</summary><div class="body"><ul>
+<li>A namespace that groups related classes and interfaces in a logical way.</li>
+<li>It makes large projects easier to manage, and it is how the Java API is organized.</li>
+</ul></div></details>
+<div class="act" data-a="p-pkg"></div>
+<div class="conn" data-c="p-pkg"></div>
+</section>
+
+<section class="part" id="p-apps">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Applets, applications and servlets</h3>
+<p class="bridge" data-b="p-apps"></p>
+<details open><summary>Three kinds of Java program</summary><div class="body"><ul>
+<li><b>Application:</b> a standalone program started from the command line and run by the Java interpreter.</li>
+<li><b>Applet:</b> a small program stored on a web server. The browser downloads it through a web page and runs it on the client.</li>
+<li><b>Servlet:</b> a program that runs on the web server when a request comes in.</li>
+</ul></div></details>
+<details open><summary>Applet execution and life cycle</summary><div class="body"><ul>
+<li>An applet extends <code>Applet</code> (which uses AWT) or <code>JApplet</code> (which uses Swing). It has no <code>main</code> method.</li>
+<li>It runs in its own thread, in parallel with the browser.</li>
+<li>Methods run in this order: <code>init()</code> → <code>start()</code> → <code>paint(Graphics g)</code>. At the end, <code>stop()</code> → <code>destroy()</code>.</li>
+<li><code>repaint()</code> and <code>update()</code> redraw the graphics when needed.</li>
+<li><b>Class hierarchy:</b> Object → Component → Container → Panel → Applet.</li>
+</ul></div></details>
+<details open><summary>Applet security and use</summary><div class="body"><ul>
+<li>Applets run in a sandbox. They can't read or write files on the user's computer.</li>
+<li>They can only connect to the server they came from.</li>
+<li>They are placed in a web page with special HTML tags. They can also run in the standalone <code>appletviewer</code>.</li>
+</ul></div></details>
+<details open><summary>Applet example</summary><div class="body">
+<pre><code>import java.awt.*;
+import java.applet.*;
+
+public class WelcomeApplet extends Applet {
+  public void init() { }
+  public void paint(Graphics g) {
+    g.drawString("Welcome to Java Programming!", 25, 25);
+  }
+}</code></pre>
+<p>The web page loads it with <code>&lt;applet code="WelcomeApplet.class" width="300" height="45"&gt;</code>.</p>
+</div></details>
+<div class="act" data-a="p-apps"></div>
+<div class="conn" data-c="p-apps"></div>
+</section>
+
+<section class="part" id="p-srv">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Servlets</h3>
+<p class="bridge" data-b="p-srv"></p>
+<details open><summary>Servlets and servers</summary><div class="body"><ul>
+<li>A server is a machine that responds to client requests.</li>
+<li>Servlets run on the server side. They generate custom HTML, replace CGI, give secure access to a site and work with databases.</li>
+</ul></div></details>
+<details open><summary>How a servlet works</summary><div class="body"><ul>
+<li>The client sends a request, and the server starts the servlet.</li>
+<li>The servlet computes the result and stays loaded. When another client sends a request, the server calls it again.</li>
+<li>A servlet implements <code>javax.servlet.Servlet</code>. Most extend <code>HttpServlet</code>, and some extend <code>GenericServlet</code>.</li>
+<li>Tomcat is the servlet container that handles servlet requests for Apache.</li>
+</ul></div></details>
+<details open><summary>Servlet life cycle</summary><div class="body"><ul>
+<li><b>Initialize:</b> <code>init()</code> runs once and loads resources.</li>
+<li><b>Service:</b> <code>service()</code> handles each request and passes it to <code>doGet()</code>, <code>doPost()</code>, <code>doPut()</code>, <code>doDelete()</code>, <code>doOptions()</code> or <code>doTrace()</code>.</li>
+<li><b>Destroy:</b> <code>destroy()</code> runs once, when the application stops or the container shuts down, and frees resources.</li>
+</ul></div></details>
+<details open><summary>Applet vs servlet</summary><div class="body">
+<table class="cmp"><thead><tr><th></th><th>Applet</th><th>Servlet</th></tr></thead><tbody>
+<tr><td>Runs on</td><td>Client (browser)</td><td>HTTP server</td></tr>
+<tr><td>Access</td><td>Limited: no local files, restricted network</td><td>Full server-side resources</td></tr>
+<tr><td>Clients</td><td>Usually one at a time</td><td>Many at once</td></tr>
+<tr><td>Pages</td><td>Static web pages</td><td>Dynamic web pages</td></tr>
+</tbody></table>
+</div></details>
+<div class="act" data-a="p-srv"></div>
+<div class="conn" data-c="p-srv"></div>
+</section>
+
+</section>
+
+<section class="unit" id="u8" role="tabpanel" hidden>
+<h2>Unit 8: Use existing software components</h2>
+<p class="sub">Picks up where Unit 7 ends: the tools that produce bytecode, the classes you write, and how reusable code is designed, shared and stored.</p>
+
+<section class="part" id="p-tools">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Java programming tools</h3>
+<p class="bridge" data-b="p-tools"></p>
+<details open><summary>Editors and IDEs</summary><div class="body"><ul>
+<li>An editor is where you write and save <code>.java</code> files. Examples: Notepad++, VS Code, Eclipse, IntelliJ IDEA and NetBeans.</li>
+<li><b>Features:</b> syntax highlighting, auto-completion, formatting and linting, plugins, support for several languages, debugging and version control.</li>
+<li><b>Choosing one:</b>
+<ul><li>Beginners: VS Code, Atom or Sublime Text</li><li>Web developers: VS Code, Brackets or WebStorm</li><li>Python developers: PyCharm, VS Code or Jupyter</li><li>Java developers: IntelliJ IDEA for professional work, Eclipse for plugins and enterprise work, NetBeans for beginners</li></ul></li>
+</ul></div></details>
+<details open><summary>Interpreter</summary><div class="body"><ul>
+<li>Reads and runs code line by line at runtime.</li>
+<li><b>Steps:</b> lexical analysis (tokens) → syntax analysis (parsing) → semantic analysis → execution.</li>
+<li><b>Pros:</b> fast testing and easy debugging. <b>Cons:</b> slower, and errors only appear while the program runs.</li>
+<li>In Java, the JVM interprets <code>.class</code> files.</li>
+<li>Example languages: Python, JavaScript, Ruby, PHP and Perl.</li>
+</ul></div></details>
+<details open><summary>Compiler</summary><div class="body"><ul>
+<li>Translates the whole program before it runs. In Java, <code>javac</code> turns source code into bytecode.</li>
+<li><b>Pros:</b> faster programs, optimization and early error detection. <b>Cons:</b> slower build step and harder debugging.</li>
+<li><b>Types:</b> cross-compiler, Just-In-Time (JIT, used by Java), Ahead-of-Time (AOT) and source-to-source (transpiler).</li>
+<li>Example languages: C, C++, Java, Go and Rust.</li>
+</ul></div></details>
+<details open><summary>Interpreter vs compiler</summary><div class="body">
+<table class="cmp"><thead><tr><th></th><th>Interpreter</th><th>Compiler</th></tr></thead><tbody>
+<tr><td>Execution</td><td>Line by line</td><td>Whole program at once</td></tr>
+<tr><td>Speed</td><td>Slower</td><td>Faster</td></tr>
+<tr><td>Errors</td><td>Stops at the first error</td><td>Reports all errors before running</td></tr>
+<tr><td>Output</td><td>No separate executable</td><td>Standalone executable</td></tr>
+</tbody></table>
+</div></details>
+<div class="act" data-a="p-tools"></div>
+<div class="conn" data-c="p-tools"></div>
+</section>
+
+<section class="part" id="p-oop">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Object-oriented programming</h3>
+<p class="bridge" data-b="p-oop"></p>
+<details open><summary>Procedural vs object-oriented</summary><div class="body">
+<table class="cmp"><thead><tr><th></th><th>Procedural</th><th>Object-oriented</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Procedures and functions</td><td>Objects (data + methods)</td></tr>
+<tr><td>Data</td><td>Kept separate from functions</td><td>Bundled with methods</td></tr>
+<tr><td>Reuse</td><td>Function calls</td><td>Inheritance and polymorphism</td></tr>
+<tr><td>Scale</td><td>Harder in large systems</td><td>Better for large systems</td></tr>
+<tr><td>Examples</td><td>C, Pascal, Fortran</td><td>Java, C++, Smalltalk</td></tr>
+</tbody></table>
+</div></details>
+<details open><summary>Key concepts of a class</summary><div class="body"><ul>
+<li><b>Class:</b> a blueprint for objects. <b>Attributes:</b> the object's data. <b>Methods:</b> the object's actions.</li>
+<li><b>Constructor:</b> a special method with the same name as the class that sets up a new object.</li>
+</ul>
+<pre><code>class Car {
+  String brand;
+  int speed;
+  void drive() {
+    System.out.println(brand + " is driving at " + speed + " km/h");
+  }
+}</code></pre>
+</div></details>
+<div class="act" data-a="p-oop"></div>
+<div class="conn" data-c="p-oop"></div>
+</section>
+
+<section class="part" id="p-meth">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Development and design methodologies</h3>
+<p class="bridge" data-b="p-meth"></p>
+<details open><summary>Current industry methodologies</summary><div class="body"><ul>
+<li><b>Modular design:</b> split a system into independent modules with high cohesion, low coupling and the Single Responsibility Principle. Used in microservices and library design.</li>
+<li><b>Object-oriented design (OOD):</b> model software as objects, using encapsulation, inheritance and polymorphism.</li>
+<li><b>Component-based software engineering (CBSE):</b> build from reusable, self-contained components, such as React components, Spring Boot services and EJB.</li>
+</ul></div></details>
+<div class="act" data-a="p-meth"></div>
+<div class="conn" data-c="p-meth"></div>
+</section>
+
+<section class="part" id="p-lib">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Libraries</h3>
+<p class="bridge" data-b="p-lib"></p>
+<details open><summary>Content and structure of a library</summary><div class="body"><ul>
+<li>Source or precompiled code, and an API that exposes its classes and methods.</li>
+<li>Documentation, dependencies, configuration files (XML, JSON or YAML) and a license.</li>
+</ul></div></details>
+<details open><summary>JVM components (revisited)</summary><div class="body"><ul>
+<li><b>Class Loader:</b> loads and links classes at runtime.</li>
+<li><b>JIT compiler:</b> turns bytecode into optimized machine code while the program runs.</li>
+<li><b>Garbage Collector:</b> removes unused objects to free memory.</li>
+<li><b>Execution Engine:</b> runs the bytecode or JIT-compiled code.</li>
+</ul></div></details>
+<div class="act" data-a="p-lib"></div>
+<div class="conn" data-c="p-lib"></div>
+</section>
+
+<section class="part" id="p-pat">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Patterns, frameworks and idioms</h3>
+<p class="bridge" data-b="p-pat"></p>
+<details open><summary>Design patterns</summary><div class="body"><ul>
+<li>A general, reusable solution to a problem that comes up again and again in software design.</li>
+<li>They improve quality and maintainability, avoid common mistakes and give developers a shared vocabulary.</li>
+</ul></div></details>
+<details open><summary>Frameworks</summary><div class="body"><ul>
+<li>A ready-made structure and set of tools for building applications quickly and consistently.</li>
+<li>Frameworks use Inversion of Control: the framework calls your code ("Don't call us, we'll call you").</li>
+<li><b>Library vs framework:</b> with a library, you are in control and call its functions. With a framework, it is in control and you plug your code into it.</li>
+<li><b>Example: Spring</b> (Core, Boot, Data, Security), for enterprise web and data apps. It uses the Singleton, Factory, Proxy, Template and Observer patterns.</li>
+</ul></div></details>
+<details open><summary>Idioms</summary><div class="body"><ul>
+<li>A common, clean coding style that Java developers use to solve everyday problems.</li>
+<li>Example: try-with-resources closes resources automatically.</li>
+</ul>
+<pre><code>try (BufferedReader reader = new BufferedReader(new FileReader("file.txt"))) {
+  System.out.println(reader.readLine());
+}</code></pre>
+<p>The non-idiomatic version closes the reader by hand in a <code>finally</code> block, which is easy to get wrong.</p>
+</div></details>
+<div class="act" data-a="p-pat"></div>
+<div class="conn" data-c="p-pat"></div>
+</section>
+
+<section class="part" id="p-repo">
+<h3 class="grp"><span class="ico" aria-hidden="true"></span>Repository tools</h3>
+<p class="bridge" data-b="p-repo"></p>
+<details open><summary>Repository tools</summary><div class="body"><ul>
+<li>Tools to store, version and collaborate on source code and build artifacts.</li>
+<li><b>Source code repositories:</b> GitHub and GitLab. <b>Artifact repositories:</b> Maven Central, Artifactory and Nexus.</li>
+<li><b>Main functions:</b> version control, pull and merge requests, branching and merging, CI/CD, access control and artifact storage.</li>
+<li>In Java, Maven and Gradle manage dependencies.</li>
+</ul></div></details>
+<div class="act" data-a="p-repo"></div>
+<div class="conn" data-c="p-repo"></div>
+</section>
+
+</section>
+
+
+</div></main>
+
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* which unit each part lives in, and its title */
+const P={"p-jvm":["u7","Bytecode and the JVM"],"p-pkg":["u7","Packages"],"p-apps":["u7","Applets, applications and servlets"],"p-srv":["u7","Servlets"],
+"p-tools":["u8","Java programming tools"],"p-oop":["u8","Object-oriented programming"],"p-meth":["u8","Design methodologies"],"p-lib":["u8","Libraries"],"p-pat":["u8","Patterns, frameworks and idioms"],"p-repo":["u8","Repository tools"]};
+
+/* how each part builds on the one before */
+const B={
+"p-jvm":"<b>Starting point:</b> what happens to Java code after you write it.",
+"p-pkg":"<b>Builds on bytecode:</b> once code is compiled into classes, packages keep those classes organized.",
+"p-apps":"<b>Builds on packages:</b> organized classes can be delivered as three kinds of program.",
+"p-srv":"<b>Builds on applets:</b> the servlet is the applet's partner on the server side.",
+"p-tools":"<b>Builds on Unit 7:</b> these are the tools behind the execution flow. The editor writes the source, <code>javac</code> compiles it, and the JVM interprets the bytecode.",
+"p-oop":"<b>Builds on the tools:</b> what you write in the editor is a set of classes. Applets and servlets from Unit 7 are classes too.",
+"p-meth":"<b>Builds on OOP:</b> classes and objects scale up into the design methods industry uses.",
+"p-lib":"<b>Builds on the methodologies:</b> modular, reusable code is shared as libraries, which are packages of classes with an API.",
+"p-pat":"<b>Builds on libraries:</b> libraries give you code to call, while patterns, frameworks and idioms shape how you use it.",
+"p-repo":"<b>Closes the loop:</b> where your project code and the libraries it depends on are stored, versioned and shared."};
+
+/* connections between parts */
+const C={
+"p-jvm":[["p-tools","javac is the compiler and the JVM is the interpreter"],["p-lib","the JVM components return, with the JIT compiler"]],
+"p-pkg":[["p-lib","a library exposes its packages as an API"],["p-repo","Maven Central stores packaged libraries"]],
+"p-apps":[["p-oop","WelcomeApplet extends Applet: inheritance"],["p-pat","the browser calls init() and paint(): Inversion of Control"]],
+"p-srv":[["p-pat","Tomcat calls your doGet(): a framework calling your code"],["p-apps","compare with applets"]],
+"p-tools":[["p-jvm","the full Source → Bytecode → JVM flow"],["p-oop","what you write with these tools"]],
+"p-oop":[["p-apps","the Applet class hierarchy is inheritance"],["p-meth","OOP grows into object-oriented design"]],
+"p-meth":[["p-oop","the OOP principles behind OOD"],["p-pat","components are reused through frameworks"]],
+"p-lib":[["p-pkg","libraries are made of packages"],["p-jvm","the JVM runs the library's bytecode"]],
+"p-pat":[["p-srv","servlet containers work as frameworks"],["p-lib","library vs framework"]],
+"p-repo":[["p-lib","the libraries that repositories store"],["p-pkg","how the classes inside are organized"]]};
+
+/* activities: sort = pick a category for each item, order = build a sequence, mcq = choose an answer */
+const A={
+"p-jvm":{t:"order",h:"Trace the program",q:"Tap the stages in the order a Java program goes through them.",items:["Write HelloWorld.java in an editor","Compile it with javac","HelloWorld.class bytecode is produced","The Class Loader loads the class","The Bytecode Verifier checks the code is safe","The Execution Engine runs it on the hardware"]},
+"p-pkg":{t:"mcq",h:"Quick check",q:"Choose the best answer for each question.",items:[
+["What is a package?",["A namespace that groups related classes and interfaces","A compiled .class file","A program that runs on a web server"],0],
+["True or false: the Java API is organized into packages.",["True","False"],0],
+["Why do large projects use packages?",["To make the code easier to organize and manage","To make the program run faster","So the code doesn't need a compiler"],0]]},
+"p-apps":{t:"sort",h:"Which kind of program?",q:"Choose Application, Applet or Servlet for each description.",cats:["Application","Applet","Servlet"],items:[
+["Started from the command line",0],["Runs inside the browser on the client",1],["Runs on the web server when a request arrives",2],["Has a main method",0],["Overrides init(), start() and paint()",1],["Cannot read files on the user's computer",1],["Usually extends HttpServlet",2]]},
+"p-srv":{t:"order",h:"Follow a request",q:"Tap the steps in the order they happen.",items:["The client sends a request to the server","The server starts the servlet and calls init() once","service() passes the request to doGet() or doPost()","The server returns the response to the client","destroy() runs when the container shuts down"]},
+"p-tools":{t:"sort",h:"Match the tool",q:"Choose Editor, Compiler or Interpreter for each description.",cats:["Editor / IDE","Compiler","Interpreter"],items:[
+["Writing and saving .java files",0],["javac",1],["Translates the whole program before it runs",1],["Runs code line by line",2],["Syntax highlighting and auto-completion",0],["Stops at the first error",2],["Reports all errors before running",1],["The JVM reading .class files at runtime",2]]},
+"p-oop":{t:"sort",h:"Label the Car class",q:"Choose what each line of the Car class is.",cats:["Class","Attribute","Method","Constructor"],items:[
+["class Car { … }",0],["String brand;",1],["int speed;",1],["void drive() { … }",2],["Car(String b) { brand = b; }",3]]},
+"p-meth":{t:"sort",h:"Name the methodology",q:"Choose the methodology each description belongs to.",cats:["Modular design","Object-oriented design","Component-based (CBSE)"],items:[
+["Single Responsibility Principle",0],["Encapsulation, inheritance and polymorphism",1],["Building an app from React components or Spring Boot services",2],["Microservices",0],["Modeling software as objects with data and behavior",1],["Reusable, self-contained parts with well-defined interfaces",2]]},
+"p-lib":{t:"mcq",h:"Quick check",q:"Choose the best answer for each question.",items:[
+["Which part of a library defines how your program talks to it?",["The API","The license","The configuration files"],0],
+["Which formats are typical for library configuration files?",["XML, JSON and YAML",".java and .class","PNG and JPG"],0],
+["Which JVM component frees memory used by unused objects?",["Garbage Collector","Class Loader","JIT compiler"],0],
+["What does the JIT compiler do?",["Turns bytecode into optimized machine code while the program runs","Writes source code","Checks the license"],0]]},
+"p-pat":{t:"sort",h:"Pattern, framework, idiom or library?",q:"Choose the best match for each description.",cats:["Pattern","Framework","Idiom","Library"],items:[
+["A reusable solution to a common design problem, such as Singleton",0],["Spring Boot calls your code (Inversion of Control)",1],["Using try-with-resources to close a file",2],["Your code calls its functions when you need them",3],["Observer, Factory and Proxy",0],["Tomcat calls your servlet's doGet()",1]]},
+"p-repo":{t:"sort",h:"Sort the tools",q:"Choose the right category for each tool.",cats:["Source code repository","Artifact repository","Build and dependency tool"],items:[
+["GitHub",0],["GitLab",0],["Maven Central",1],["Nexus",1],["Artifactory",1],["Maven",2],["Gradle",2]]}};
+
+const K={
+"p-jvm":"Java code is compiled into <b>bytecode</b>. The <b>JVM</b> runs that bytecode on any computer.",
+"p-pkg":"A <b>package</b> is like a folder that keeps related classes together.",
+"p-apps":"There are 3 kinds of Java program. An <b>application</b> runs on its own, an <b>applet</b> runs in the browser, and a <b>servlet</b> runs on the server.",
+"p-srv":"A <b>servlet</b> waits on the server, answers each request, and stays loaded for the next one.",
+"p-tools":"You <b>write</b> code in an editor, the <b>compiler</b> turns it into bytecode, and the <b>interpreter</b> (the JVM) runs it.",
+"p-oop":"A <b>class</b> is a blueprint. It holds data (<b>attributes</b>) and actions (<b>methods</b>).",
+"p-meth":"Big software is designed as small, reusable pieces: <b>modules</b>, <b>objects</b> and <b>components</b>.",
+"p-lib":"A <b>library</b> is ready-made code that you use through its <b>API</b>.",
+"p-pat":"A <b>pattern</b> is a proven design, a <b>framework</b> calls your code, and an <b>idiom</b> is a good coding habit.",
+"p-repo":"<b>Repositories</b> store code and libraries so a team can share them and track every change."};
+const H={
+"p-jvm":"What do you need before you can compile? And what must happen to the class before the JVM can run it?",
+"p-pkg":"Think of a package as a folder for classes.",
+"p-apps":"Ask yourself where it runs: on its own, in the browser, or on the server?",
+"p-srv":"A request must arrive before the servlet can answer it. destroy() comes at the very end.",
+"p-tools":"The editor writes code, the compiler translates all of it first, and the interpreter runs it line by line.",
+"p-oop":"Attributes are variables, methods are actions, and a constructor has the same name as the class.",
+"p-meth":"Modular: separate parts that each do one job. OOD: objects. CBSE: plugging in ready-made components.",
+"p-lib":"API = Application Programming Interface, the 'door' into the library.",
+"p-pat":"Who calls whom? If your code calls it, it's a library. If it calls your code, it's a framework.",
+"p-repo":"Code lives on GitHub or GitLab. Built libraries live in Maven Central, Nexus or Artifactory. Maven and Gradle download them for you."};
+
+const order=Object.keys(P);let done=new Set(),cur=0;
+try{done=new Set(JSON.parse(localStorage.getItem('jv-done')||'[]'));cur=+localStorage.getItem('jv-cur')||0;}catch(e){}
+const save=()=>{try{localStorage.setItem('jv-done',JSON.stringify([...done]));localStorage.setItem('jv-cur',cur)}catch(e){}};
+const pick=document.getElementById('pick');
+function prog(){const n=done.size;document.getElementById('prog').textContent=`${n} of ${order.length} activities done`;document.getElementById('pfill').style.width=(n/order.length*100)+'%';
+pick.innerHTML=order.map((k,i)=>`<option value="${i}">${done.has(k)?'✓ ':''}Part ${i+1} of ${order.length} · Unit ${P[k][0]==='u7'?7:8}: ${esc(P[k][1])}</option>`).join('');pick.value=cur;}
+function finish(el,id){done.add(id);save();prog();if(!el.querySelector('.donebox'))el.insertAdjacentHTML('beforeend',`<div class="donebox"><svg aria-hidden="true"><use href="#fl"/></svg>Completed. ${cur<order.length-1?'Press Next to continue.':'You finished all 10 parts.'}</div>`);}
+
+function build(el){const id=el.dataset.a,a=A[id];let h=`<h4>Activity: ${esc(a.h)}</h4><p class="how">${esc(a.q)}</p>`;
+if(a.t==='sort'){const opts=`<option value="">Choose…</option>`+a.cats.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');
+ h+=shuf(a.items.map((it,i)=>[it,i])).map(([it,i])=>`<div class="row"><span>${esc(it[0])}</span><select data-i="${i}" aria-label="${esc(it[0])}">${opts}</select><b class="msg" aria-live="polite"></b></div>`).join('');}
+else if(a.t==='mcq'){h+=a.items.map((q,i)=>`<div class="mq" data-i="${i}"><p>${i+1}. ${esc(q[0])}</p><div class="opts">${shuf(q[1].map((o,j)=>[o,j])).map(([o,j])=>`<button class="chip" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');}
+else{h+=`<p class="lbl">Tap the step that comes next:</p><ul class="pool">${shuf(a.items.map((t,i)=>[t,i])).map(([t,i])=>`<li><button class="chip" data-k="${i}">${esc(t)}</button></li>`).join('')}</ul><p class="lbl">Your order so far:</p><ol class="seq"></ol><b class="msg" aria-live="polite"></b>`;}
+h+=`<div class="foot"><button class="chip" data-do="hint">Hint</button><button class="chip" data-do="show">Show answers</button><button class="chip" data-do="reset">Start again</button></div>`;
+el.innerHTML=h;}
+document.querySelectorAll('.act').forEach(build);
+
+function checkSort(el,id){const ss=[...el.querySelectorAll('select')];if(ss.every(s=>s.classList.contains('ok')))finish(el,id);}
+document.addEventListener('change',e=>{const s=e.target;if(!s.matches('.act select'))return;const el=s.closest('.act'),id=el.dataset.a,m=s.nextElementSibling;
+ if(s.value===''){s.classList.remove('ok','no');m.textContent='';return;}
+ const ok=+s.value===A[id].items[+s.dataset.i][1];s.classList.toggle('ok',ok);s.classList.toggle('no',!ok);m.className='msg '+(ok?'g':'r');m.textContent=ok?'✓ Correct':'✗ Try again';
+ if(!ok){s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');}checkSort(el,id);});
+
+document.addEventListener('click',e=>{const el=e.target.closest('.act');if(!el)return;const b=e.target.closest('button');if(!b)return;const id=el.dataset.a,a=A[id];
+if(b.dataset.do==='reset'){build(el);return;}
+if(b.dataset.do==='hint'){let x=el.querySelector('.hintbox');if(!x){el.querySelector('.foot').insertAdjacentHTML('afterend',`<div class="hintbox"><b>Hint:</b> ${esc(H[id])}</div>`);}return;}
+if(b.dataset.do==='show'){
+ if(a.t==='sort'){el.querySelectorAll('select').forEach(s=>{s.value=a.items[+s.dataset.i][1];s.classList.add('ok');s.classList.remove('no');const m=s.nextElementSibling;m.className='msg g';m.textContent='Answer';});}
+ else if(a.t==='mcq'){el.querySelectorAll('.mq').forEach(q=>{const i=+q.dataset.i,c=a.items[i][2];q.querySelectorAll('.chip').forEach(x=>x.classList.toggle('ok',+x.dataset.j===c));const fb=q.querySelector('.fb');fb.className='fb g';fb.textContent='Answer: '+a.items[i][1][c];q.dataset.ans='s';});}
+ else{const seq=el.querySelector('.seq'),pool=el.querySelector('.pool');for(let i=0;i<a.items.length;i++){const c=el.querySelector(`.chip[data-k="${i}"]`);c.classList.add('ok');seq.appendChild(c.parentElement);}el.querySelector('.msg').textContent='';}
+ el.insertAdjacentHTML('beforeend','<div class="hintbox">Read the answers, then press <b>Start again</b> to try it yourself.</div>');return;}
+if(a.t==='order'&&b.dataset.k!==undefined){const seq=el.querySelector('.seq'),m=el.querySelector('.msg');if(b.closest('.seq'))return;
+ const next=seq.children.length;
+ if(+b.dataset.k===next){b.classList.add('ok');seq.appendChild(b.parentElement);m.className='msg g';m.textContent='✓ Correct!';if(next+1===a.items.length){m.textContent='✓ Perfect order!';finish(el,id);}}
+ else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake','no');setTimeout(()=>b.classList.remove('no'),700);m.className='msg r';m.textContent='✗ Not yet. Which step must happen before that one?';}return;}
+if(a.t==='mcq'&&b.dataset.j!==undefined){const q=b.closest('.mq');if(q.dataset.ans==='1'||q.dataset.ans==='s')return;const i=+q.dataset.i,ok=+b.dataset.j===a.items[i][2];const fb=q.querySelector('.fb');
+ if(ok){q.dataset.ans='1';b.classList.add('ok');fb.className='fb g';fb.textContent='✓ Correct!';}
+ else{b.classList.add('no');fb.className='fb r';fb.textContent='✗ Not quite. Try another answer.';}
+ if([...el.querySelectorAll('.mq')].every(x=>x.dataset.ans==='1'))finish(el,id);}});
+
+document.querySelectorAll('.bridge').forEach(p=>p.innerHTML=B[p.dataset.b]);
+document.querySelectorAll('.part').forEach(p=>{p.querySelector('.ico').textContent='Part '+(order.indexOf(p.id)+1);p.querySelector('.bridge').insertAdjacentHTML('afterend',`<p class="key"><b>Key idea:</b> ${K[p.id]}</p>`);
+ const i=order.indexOf(p.id);p.insertAdjacentHTML('beforeend',`<div class="nav2">${i>0?'<button data-nav="-1">← Back</button>':''}${i<order.length-1?`<button class="nx" data-nav="1">Next: ${esc(P[order[i+1]][1])} →</button>`:'<button class="nx" data-nav="0">Back to part 1</button>'}</div>`);});
+document.querySelectorAll('.conn').forEach(d=>d.innerHTML='<b>Connects to:</b> '+C[d.dataset.c].map(([k,w])=>`<a href="#${k}" data-go="${k}">Part ${order.indexOf(k)+1}: ${esc(P[k][1])}<small>${esc(w)}</small></a>`).join(''));
+
+const bar=document.querySelector('.bar'),units=[...document.querySelectorAll('.unit')];
+function goIdx(i,scroll){cur=Math.max(0,Math.min(order.length-1,i));const k=order[cur];
+ document.querySelectorAll('.part').forEach(p=>p.hidden=p.id!==k);units.forEach(u=>u.hidden=u.id!==P[k][0]);
+ save();prog();if(scroll&&location.hash!=='#'+k)history.replaceState(null,'','#'+k);
+ if(scroll)bar.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+function goTo(k){goIdx(order.indexOf(k),true);}
+pick.addEventListener('change',()=>goIdx(+pick.value,true));
+document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){const d=+n.dataset.nav;goIdx(d===0?0:cur+d,true);return;}
+ const g=e.target.closest('[data-go]');if(!g)return;e.preventDefault();goTo(g.dataset.go);});
+
+const S=[
+["Source code","The programmer writes human-readable Java code in an editor or IDE and saves it as a <code>.java</code> file.","p-tools"],
+["Compiler (javac)","<code>javac</code> checks the whole program and translates it into bytecode. Errors are reported before anything runs.","p-tools"],
+["Bytecode","The compiled <code>.class</code> file. It is not tied to any machine, so the same file can be sent over a network and run anywhere.","p-jvm"],
+["Java Virtual Machine","Each OS has its own JVM. The Class Loader loads the class, the Bytecode Verifier checks it, the Execution Engine (with the JIT compiler) runs it, and the Garbage Collector manages memory.","p-jvm"],
+["Hardware","The JVM turns bytecode into instructions for the real machine, so the same program runs on Windows, macOS and Linux: Write Once, Run Anywhere.","p-jvm"]];
+const steps=[...document.querySelectorAll('#steps button')],det=document.getElementById('detail');
+function step(b){steps.forEach(x=>x.setAttribute('aria-pressed',x===b));const s=S[+b.dataset.i];det.innerHTML=`<h3>${s[0]}</h3><p>${s[1]}</p><a class="go" href="#${s[2]}" data-go="${s[2]}">Learn more in Part ${order.indexOf(s[2])+1}: ${esc(P[s[2]][1])} →</a>`;}
+steps.forEach(b=>b.addEventListener('click',()=>step(b)));step(steps[0]);
+
+const h0=location.hash.slice(1);goIdx(P[h0]?order.indexOf(h0):cur,false);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(P[h]&&order[cur]!==h)goTo(h);});
+}
+</script>
+</body>
+</html>
